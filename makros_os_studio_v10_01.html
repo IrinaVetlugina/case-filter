@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МАКРОС-ОС СТУДИЯ v10.01 | MAKROS-OS Studio — The Dated Record Method</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182032;
+      --border: #263147;
+      --text: #e6edf7;
+      --muted: #93a1b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge.highlight {
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: var(--panel);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .formulas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .formulas code {
+      font-family: var(--mono);
+      color: #93c5fd;
+      background: var(--panel-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .editor-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .presets-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      padding: 12px;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    .telemetry {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .status-ok { color: var(--green); }
+    .status-warn { color: var(--amber); }
+    .status-bad { color: var(--red); }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .etalon {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .role-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+
+    .role-card.ok { border-left-color: var(--green); }
+    .role-card.warn { border-left-color: var(--amber); }
+    .role-card.bad { border-left-color: var(--red); }
+
+    .role-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #cbd5e1;
+    }
+
+    .role-body {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .fix-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .fix-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #93c5fd;
+    }
+
+    .fix-content {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      white-space: pre-wrap;
+      color: #e2e8f0;
+    }
+
+    .audit-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .audit-hash {
+      font-family: var(--mono);
+      font-size: 11px;
+      word-break: break-all;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="badge-row">
+        <span class="badge highlight">MAKROS-OS v10.01</span>
+        <span class="badge">CaseCompiler L7 Guardrails</span>
+        <span class="badge">Core v1.3</span>
+        <span class="badge">n'RIS № 852-137-831</span>
+        <span class="badge">DOI: 10.5281/zenodo.24516089</span>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <h1 id="ui-title">МАКРОС-ОС СТУДИЯ v10.01 — Детерминированный рентген текста и договоров</h1>
+    <div class="subtitle" id="ui-subtitle">
+      Метод датированной записи (Смысловой ролевой метод) • Автор: Ирина Ветлугина (Самара) • 0 токенов, работает офлайн
+    </div>
+
+    <div class="formulas">
+      <div><span id="ui-f1-label">Формула события:</span> <code>E = Ω(T) ⟿ σ(O)</code></div>
+      <div><span id="ui-f2-label">Окно сверки:</span> <code>Ω(T) → Ê([t₁, t₂]) → Ê = E ?</code></div>
+      <div><span id="ui-f3-label">Закон кресла №4:</span> <code>субъект решения в протокол не вносится</code></div>
+    </div>
+
+    <div class="editor-box">
+      <div class="presets">
+        <span class="presets-label" id="ui-presets-label">Тестовые прогоны:</span>
+        <button class="preset-btn" onclick="loadPreset('legal')" id="p-legal">Эталон (E)</button>
+        <button class="preset-btn" onclick="loadPreset('passive')" id="p-passive">Клетка 14 (Автоприёмка)</button>
+        <button class="preset-btn" onclick="loadPreset('vague')" id="p-vague">Левый край [R] (Срок)</button>
+        <button class="preset-btn" onclick="loadPreset('pseudo')" id="p-pseudo">Клетка 11 (ИИ-субъект)</button>
+        <button class="preset-btn" onclick="loadPreset('finance')" id="p-finance">Клетка R6 / 17 (Цифры)</button>
+        <button class="preset-btn" onclick="loadPreset('armor')" id="p-armor">ARMOR (Инъекция)</button>
+      </div>
+
+      <textarea id="input-text" placeholder="Вставьте пункт договора, новость, прогноз или ответ ИИ для детерминированного разбора..."></textarea>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="runAudit()" id="ui-btn-run">Проверить по 5 ролям</button>
